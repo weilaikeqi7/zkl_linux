@@ -11,7 +11,7 @@
 static ROE_S32 ParseNotifyAndResMsg(ROE_SL msgType, RoeIpcMsgQueRawData_st* rawData)
 {
     ROE_S32 ret = ROE_FAILURE;
-    if (msgType > MSG_4_NOTIFY_UI_BUTT) {
+    if (msgType >= MSG_4_UI_REQ_RES_INIT) {
         ret = ParseResMsg(msgType, rawData);
     } else {
         ret = ParseNotifyMsg(msgType, rawData);
@@ -28,7 +28,8 @@ void* message_recv_thread(void* arg) {
     if (-1 == msg_args->sendMsgQueId) {
         LV_LOG_USER("creat send msg que failed!\n");
     } else {
-        if (SendMsg4UiRegisterReq(msg_args->sendMsgQueId, 1)) {
+        ReqRegister_st reqRegister = {.reg = 1};
+        if (SendMsg4UiRegisterReq(msg_args->sendMsgQueId, &reqRegister)) {
             LV_LOG_USER("SendMsg4UiRegisterReq() failed!\n");
         }
     }

@@ -3,7 +3,7 @@
 //
 
 #include "ipcMsgQue4UiRcvNotify.h"
-#include "ipcMsgQue4UiTypeCommon.h"
+#include "handleNotify.h"
 
 ROE_S32 ParseNotifyMsg(ROE_SL msgType, RoeIpcMsgQueRawData_st* rawData)
 {
@@ -11,35 +11,85 @@ ROE_S32 ParseNotifyMsg(ROE_SL msgType, RoeIpcMsgQueRawData_st* rawData)
     switch (msgType)
     {
         case MSG_4_NOTIFY_UI_MAGNETIC_DECLINATION:
-            break;
+            return handleMagneticDeclinationNotify(msgData);
         case MSG_4_NOTIFY_UI_OBSERVE_MODE:
-            break;
+            return handleObserveModeNotify(msgData);
         case MSG_4_NOTIFY_UI_PERIPHERAL_SELFTEST:
-            break;
+            return handlePeripheralSelfTest(msgData);
         case MSG_4_NOTIFY_UI_COMPASS_DATA:
-            break;
+            return handleCompassData(msgData);
         case MSG_4_NOTIFY_UI_GNSS_DATA:
-            break;
+            return handleGpsData(msgData);
         case MSG_4_NOTIFY_UI_RANGE_DATA:
-            break;
+            return handleRangeData(msgData);
         case MSG_4_NOTIFY_UI_SD_VCC_VOL:
-            break;
+            return handleSdVccVolNotify(msgData);
         case MSG_4_NOTIFY_UI_RANGE_COUNTDOWN:
-            break;
+            return handleRangeCountdownNotify(msgData);
         case MSG_4_NOTIFY_UI_SNAP_STATUS:
-            break;
+            return handleSnapStatusNotify(msgData);
         case MSG_4_NOTIFY_UI_RECORD_STATUS:
-            break;
+            return handleRecordStatusNotify(msgData);
         case MSG_4_NOTIFY_UI_ZOOM_INFO:
-            break;
+            return handleZoomInfoNotify(msgData);
         case MSG_4_NOTIFY_UI_COMPASS_CALIBRATION:
-            break;
+            return handleCompassCalibrationNotify(msgData);
         case MSG_4_NOTIFY_UI_DIALOG_BOX:
-            break;
+            return handleDialogBoxNotify(msgData);
         case MSG_4_NOTIFY_UI_MENU:
-            break;
+            return handleMenuNotify(msgData);
         case MSG_4_NOTIFY_UI_KEY_EVENT:
-        break;
+            return handleKeyEventNotify(msgData);
+        case MSG_4_NOTIFY_UI_RANGE_FINDER_STATUS:
+            return handleRangeFinderStatusNotify(msgData);
+        case MSG_4_NOTIFY_UI_RESOURCE_PATH:
+            return handleResourcePathNotify(msgData);
+        case MSG_4_NOTIFY_UI_RETICLE_OVERALL_INFO:
+            return handleReticleOverallInfoNotify(msgData);
+        case MSG_4_NOTIFY_UI_PANTILT_HORIZONTAL_ANGLE:
+            return handlePanTiltHorizontalAngleNotify(msgData);
+        case MSG_4_NOTIFY_UI_PANTILT_VERTICAL_ANGLE:
+            return handlePanTiltVerticalAngleNotify(msgData);
+        case MSG_4_NOTIFY_UI_PANTILT_HORIZONTAL_RUNNING_STATUS:
+            return handlePanTiltHorizontalRunningStatusNotify(msgData);
+        case MSG_4_NOTIFY_UI_PANTILT_VERTICAL_RUNNING_STATUS:
+            return handlePanTiltVerticalRunningStatusNotify(msgData);
+        case MSG_4_NOTIFY_UI_PERIPHERALS_ABILITY:
+            return handlePeripheralsAbilityNotify(msgData);
+        case MSG_4_NOTIFY_UI_INFRARED_BAD_PIXEL_THRESHOLD:
+            return handleInfraredBadPixelThresholdNotify(msgData);
+        case MSG_4_NOTIFY_UI_INFRARED_BAD_PIXEL_NUM:
+            return handleInfraredBadPixelNumNotify(msgData);
+        case MSG_4_NOTIFY_UI_VIDEO_INPUT_DEVICE_SWITCH_STATUS:
+            return handleVideoInputDeviceSwitchStatusNotify(msgData);
+        case MSG_4_NOTIFY_UI_INIT_CONFIG:
+           return handleInitConfigNotify(msgData);
+        case MSG_4_NOTIFY_UI_BATTERY_INFO:
+            return handleBatteryInfoNotify(msgData);
+        case MSG_4_NOTIFY_UI_RT_CTL_PANTILT_INFO:
+            return handleRtCtlPanTiltInfoNotify(msgData);
+        case MSG_4_NOTIFY_UI_OLED_STATUS_INFO:
+            return handleOledStatusInfoNotify(msgData);
+        case MSG_4_NOTIFY_UI_VIDEO_INPUT_DEVICE_AUXILIARY_LIGHTING:
+            return handleVideoInputDeviceAuxiliaryLightingNotify(msgData);
+        case MSG_4_NOTIFY_UI_VIDEO_INPUT_FREEZING:
+            return handleVideoInputDeviceFreezingNotify(msgData);
+        case MSG_4_NOTIFY_UI_VIDEO_MIRROR_FLIP:
+            return handleVideoInputDeviceMirrorFlipNotify(msgData);
+        case MSG_4_NOTIFY_UI_VIDEO_ROTATING:
+            return handleVideoInputDeviceRotatingNotify(msgData);
+        case MSG_4_NOTIFY_UI_MEDIA_FILE_PLAY_OPERATE:
+            return handleMediaFilePlayOperateNotify(msgData);
+        case MSG_4_NOTIFY_UI_OSD_SHOW_HIDE_OPERATE:
+            return handleOsdShowHideOperateNotify(msgData);
+        case MSG_4_NOTIFY_UI_PERIPHERALS_POWER_STATUS:
+            return handlePeripheralsPowerStatusNotify(msgData);
+        case MSG_4_NOTIFY_UI_INFRARED_PSEUDO_COLOR_MODE:
+            return handleInfraredPseudoColorModeNotify(msgData);
+        case MSG_4_NOTIFY_UI_INFRARED_HOT_PIXEL_REPAIRED_CORRECTED_VALUE:
+            return handleInfraredHotPixelRepairedCorrectedValueNotify(msgData);
+        case MSG_4_NOTIFY_UI_RETICLE_INFO_UPDATING:
+            return handleReticleInfoUpdatingNotify(msgData);
         default:
             break;
     }

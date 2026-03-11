@@ -128,10 +128,14 @@ typedef enum
 	MSG_4_UI_REQ_RES_BUTT
 } RoeIpcMsgQue4UiType_e;
 
+#pragma pack(push, 1)
+
 typedef struct {
     ROE_U8 version;         // 版本
     ROE_U8 concreteMsgType; // 具体类型
     struct timeval tv;      // 时间戳
 } MsgQueHeader4Ui_st;
+
+#pragma pack(pop)
 
 #endif //ZKSL_75_6LC_IPCMSGQUE4UITYPECOMMON_H

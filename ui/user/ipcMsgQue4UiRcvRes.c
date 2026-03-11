@@ -3,14 +3,150 @@
 //
 
 #include "ipcMsgQue4UiRcvRes.h"
-#include "ipcMsgQue4UiTypeCommon.h"
+#include "handleRcvRes.h"
 
 ROE_S32 ParseResMsg(ROE_SL msgType, RoeIpcMsgQueRawData_st* rawData)
 {
     ROE_U8* msgData = (ROE_U8*)(rawData->data);
     switch (msgType) {
         case MSG_4_UI_REQ_RES_REGISTER:
-            break;
+            return handleParseRegisterMsg(msgData);
+        case MSG_4_UI_REQ_RES_EXIT_MENU:
+            return handleParseExitMenuMsg(msgData);
+        case MSG_4_UI_REQ_RES_SET_SYSTEM_TIME:
+            return handleParseSetSystemTimeMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_OBSERVE_MODE:
+            return handleParseAdjustObserveModeMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_DAYNIGHT_SWITCH_STATUS:
+            return handleParseAdjustDaynightSwitchStatusMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_RECOGNITION_SWITCH_STATUS:
+            return handleParseAdjustRecognitionSwitchStatusMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_CAMERA_BRIGHTNESS:
+            return handleParseAdjustCameraBrightnessMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_INFRARED_BRIGHTNESS:
+            return handleParseAdjustInfraredBrightnessMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_CAMERA_CONTRAST:
+            return handleParseAdjustCameraContrastMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_INFRARED_CONTRAST:
+            return handleParseAdjustInfraredContrastMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_FOG_SWITCH_STATUS:
+            return handleParseAdjustFogSwitchStatusMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_FOG_INTENSITY:
+            return handleParseAdjustFogIntensityMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_COMPASS_SWITCH_STATUS:
+            return handleParseAdjustCompassSwitchStatusMsg(msgData);
+        case MSG_4_UI_REQ_RES_START_COMPASS_CALIBRATION:
+            return handleParseStartCompassCalibrationMsg(msgData);
+        case MSG_4_UI_REQ_RES_STOP_COMPASS_CALIBRATION:
+            return handleParseStopCompassCalibrationMsg(msgData);
+        case MSG_4_UI_REQ_RES_SET_COMPASS_MAGNETIC_DECLINATION:
+            return handleParseSetCompassMagneticDeclinationMsg(msgData);
+        case MSG_4_UI_REQ_RES_SAVE_COMPASS_CONFIG:
+            return handleParseSaveCompassConfigMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_GNSS_SWITCH_STATUS:
+            return handleParseAdjustGnssSwitchStatusMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_GNSS_POSITION_SYSTEM:
+            return handleParseAdjustGnssPositionSystemMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_COORDINATE_SYSTEM:
+            return handleParseAdjustCoordinateSystemMsg(msgData);
+        case MSG_4_UI_REQ_RES_RESTORE_FACTORY_SETTING:
+            return handleParseRestoreFactorySettingMsg(msgData);
+        case MSG_4_UI_REQ_RES_FORMAT_DISK_PARTITION:
+            return handleParseFormatDiskPartitionMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_WIFI_SWITCH:
+            return handleParseAdjustWifiSwitchMsg(msgData);
+        case MSG_4_UI_REQ_RES_GET_WIFI_INFO:
+            return handleParseGetWifiInfoMsg(msgData);
+        case MSG_4_UI_REQ_RES_GET_APP_VERSION:
+            return handleParseGetAppVersionMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_INFRARED_PSEUDOCOLOR_MODE:
+            return handleParseAdjustInfraredPseudocolorModeMsg(msgData);
+        case MSG_4_UI_REQ_RES_GET_MEDIA_FILE_LIST:
+            return handleParseGetMediaFileListMsg(msgData);
+        case MSG_4_UI_REQ_RES_GET_MEDIA_FILE_LIST_PAGE:
+            return handleParseGetMediaFileListPageMsg(msgData);
+        case MSG_4_UI_REQ_RES_DEL_MEDIA_FILE:
+            return handleParseDelMediaFileMsg(msgData);
+        case MSG_4_UI_REQ_RES_PLAY_MEDIA_FILE:
+            return handleParsePlayMediaFileMsg(msgData);
+        case MSG_4_UI_REQ_RES_PLAY_PRIOR_OR_NEXT_MEDIA_FILE:
+            return handleParsePlayPriorOrNextMediaFileMsg(msgData);
+        case MSG_4_UI_REQ_RES_EXIT_MEDIA_PLAY_STATUS:
+            return handleParseExitMediaPlayStatusMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_RANGE_FINDER_SWITCH_STATUS:
+            return handleParseAdjustRangeFinderSwitchStatusMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_RANGE_FREQUENCY:
+            return handleParseAdjustRangeFrequencyMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_RANGE_TIME_DURATION:
+            return handleParseAdjustRangeTimeDurationMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_PIP_SWITCH_STATUS:
+            return handleParseAdjustPipSwitchStatusMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_EXTEND_DISPLAY_SWITCH_STATUS:
+            return handleParseAdjustExtendDisplaySwitchStatusMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_OLED_BRIGHTNESS:
+            return handleParseAdjustOledBrightnessMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_OLED_CONTRAST:
+            return handleParseAdjustOledContrastMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_VIDEO_ZOOM:
+            return handleParseAdjustVideoZoomMsg(msgData);
+        case MSG_4_UI_REQ_RES_SHUTDOWN:
+            return handleParseShutdownMsg(msgData);
+        case MSG_4_UI_REQ_RES_EXIT_DIALOG_BOX:
+            return handleParseExitDialogBoxMsg(msgData);
+        case MSG_4_UI_REQ_RES_EXIT_PLAYBACK_MEDIA_LIST:
+            return handleParseExitPlaybackMediaListMsg(msgData);
+        case MSG_4_UI_REQ_RES_PANTILT_MOVING_CONTROL:
+            return handleParsePanTiltMovingControlMsg(msgData);
+        case MSG_4_UI_REQ_RES_PANTILT_MOVING_SPEED_CONTROL:
+            return handleParsePanTiltMovingSpeedControlMsg(msgData);
+        case MSG_4_UI_REQ_RES_INFRARED_SET_BAD_PIXEL_THRESHOLD:
+            return handleParseInfraredSetBadPixelThresholdMsg(msgData);
+        case MSG_4_UI_REQ_RES_INFRARED_BAD_PIXEL_OPERATE:
+            return handleParseInfraredBadPixelOperateMsg(msgData);
+        case MSG_4_UI_REQ_RES_SAVE_LANGUAGE_CONFIG:
+            return handleParseSaveLanguageConfigMsg(msgData);
+        case MSG_4_UI_REQ_RES_INFRARED_HOT_PIXEL_REPAIR_OPERATE:
+            return handleParseInfraredHotPixelRepairOperateMsg(msgData);
+        case MSG_4_UI_REQ_RES_INFRARED_SWITCH_HOTSPOT_TRACKING:
+            return handleParseInfraredSwitchHotspotTrackingMsg(msgData);
+        case MSG_4_UI_REQ_RES_INFRARED_ADJUST_SCENARIO_MODE:
+            return handleParseInfraredAdjustScenarioModeMsg(msgData);
+        case MSG_4_UI_REQ_RES_INFRARED_ENHANCE_IMAGE:
+            return handleParseInfraredEnhanceImageMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_CAMERA_SATURATION:
+            return handleParseAdjustCameraSaturationMsg(msgData);
+        case MSG_4_UI_REQ_RES_ADJUST_CAMERA_HUE:
+            return handleParseAdjustCameraHueMsg(msgData);
+        case MSG_4_UI_REQ_RES_FREEZE_VIDEO_INPUT:
+            return handleParseFreezeVideoInputMsg(msgData);
+        case MSG_4_UI_REQ_RES_SWITCH_RANGE:
+            return handleParseSwitchRangeMsg(msgData);
+        case MSG_4_UI_REQ_RES_GET_USER_COMMON_CONFIG:
+            return handleParseGetUserCommonConfigMsg(msgData);
+        case MSG_4_UI_REQ_RES_SET_USER_COMMON_CONFIG:
+            return handleParseSetUserCommonConfigMsg(msgData);
+        case MSG_4_UI_REQ_RES_GET_USER_MEDIA_CONFIG:
+            return handleParseGetUserMediaConfigMsg(msgData);
+        case MSG_4_UI_REQ_RES_SET_USER_MEDIA_CONFIG:
+            return handleParseSetUserMediaConfigMsg(msgData);
+        case MSG_4_UI_REQ_RES_SET_RETICLE_COMMON_CONFIG:
+            return handleParseSetReticleCommonConfigMsg(msgData);
+        case MSG_4_UI_REQ_RES_WEAPON_MARK_CONFIG_OPERATE:
+            return handleParseWeaponMarkConfigOperateMsg(msgData);
+        case MSG_4_UI_REQ_RES_WEAPON_SET_RETICLE_STYLE:
+            return handleParseWeaponSetReticleStyleMsg(msgData);
+        case MSG_4_UI_REQ_RES_WEAPON_SET_RETICLE_COLOR:
+            return handleParseWeaponSetReticleColorMsg(msgData);
+        case MSG_4_UI_REQ_RES_WEAPON_SET_DEFAULT_SHOOT_DISTANCE:
+            return handleParseWeaponSetDefaultShootDistanceMsg(msgData);
+        case MSG_4_UI_REQ_RES_WEAPON_OPERATE_SHOOT_DISTANCE:
+            return handleParseWeaponOperateShootDistanceMsg(msgData);
+        case MSG_4_UI_REQ_RES_WEAPON_SET_SHOOT_POSITION:
+            return handleParseWeaponSetShootPositionMsg(msgData);
+        case MSG_4_UI_REQ_RES_WEAPON_SET_SHOOT_ZERO:
+            return handleParseWeaponSetShootZeroMsg(msgData);
+        case MSG_4_UI_REQ_RES_WEAPON_SAVE_CONFIG:
+            return handleParseWeaponSaveConfigMsg(msgData);
         default:
             break;
     }
